@@ -15,6 +15,8 @@ function App() {
         <ProductCard />
         <ProductCard />
         <ProductCard />
+        <ProductCard />
+        <ProductCard />
       </section>
       <div className='modal-product'>
           <div className='modal-up'>
