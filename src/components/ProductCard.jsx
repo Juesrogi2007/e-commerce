@@ -1,18 +1,31 @@
 import React from 'react'
 
-export const ProductCard = () => {
+const getRatingColor = (rt) => {
+  if (rt < 2) return 'red';
+  if (rt < 3) return 'orange';
+  if (rt < 4) return 'yellow';
+  if (rt < 4.5) return 'yellowgreen';
+  return 'green';
+};
+
+export const ProductCard = ({img,name,priceo,priced, rt, disco}) => {
   return (
     <div className='product-card'>
         <figure className='product-img'>
-            <img src="https://via.placeholder.com/150" alt="Product Image" />
+            <img src={img} alt="Product Image" />
         </figure>
-        <h3>Product</h3>
+        <h3>{name}</h3>
         <div className='pr'>
-            <div className='discount'><p>$19.99</p></div>
-            <div className='price-o'><p>$14.99</p></div>
+            <div className='discount'><p>${priced}</p></div>
+            {priceo!==null&&(
+            <div className='price-o'><p>${priceo}</p></div>
+            )}
+            {disco!==null&&(
+            <div className='discountp'><p>-{disco}%</p></div>
+            )}
         </div>
-        <div className="rt">
-            <p>4.5</p>
+        <div className="rt" style={{backgroundColor:getRatingColor(rt)}}>
+            <p>{rt}</p>
         </div>
     </div>
   )
