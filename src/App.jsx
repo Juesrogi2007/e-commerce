@@ -17,18 +17,35 @@ function App() {
         <ProductCard />
       </section>
       <div className='modal-product'>
-          <button>Close</button>
-          <h2>Product Details</h2>
-          <figure className='product-image'>
+          <div className='modal-up'>
+            <button className='close-modal'>Close</button>
+            <h2>Product Details</h2>
+          </div>
+          <figure className='product-image-modal'>
               <img src="https://via.placeholder.com/300" alt="Product Image" />
           </figure>
-          <p>Product Name: Example Product</p>
-          <p>Price: $19.99</p>
-          <p>Discounted Price: $14.99</p>
-          <p>discount percentage: 25%</p>
-          <p>Rating: 4.5/5</p>
-          <p>Description: This is a great product that you will love!</p>
-          <p>category: Electronics</p>
+          <p className='product-name-modal'>Example Product</p>
+          <div className='price-section-modal'>
+              <h4>Price:</h4>
+              <div className='price'><p>$19.99</p></div><div className='discounted-price'><p>$14.99</p></div>
+          </div>
+          <div className='Description-section-modal'>
+              <h4>Description</h4>
+              <p>This is a great product that you will love!</p>
+          </div>
+          <div className='percentage-discount-modal'>
+              <h4>Discount</h4>
+              <div>
+              <p>25%</p>
+              </div>
+          </div>
+          <div className='rating-stars-modal'>
+              <h4>Rating</h4>
+              <div>
+              <p>4.5</p>
+              </div>
+          </div>
+          <p className='category-modal'>Category: Electronics</p>
       </div>
     </>
   )

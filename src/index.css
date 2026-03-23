@@ -4,3 +4,184 @@
     box-sizing: border-box;
 }
 
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: beige;
+}
+
+h1{
+    text-align: center;
+    margin: 2rem 0;
+    color: #333;
+}
+
+.products-area{
+    display: flex;
+    width: 80vw;
+    height: 75vh;
+    background-color: white;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 2rem auto;
+    padding: 20px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+    border-radius: 20px;
+}
+
+.modal-product{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 800px;
+    background-color: whitesmoke;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    border-radius: 10px;
+    display: none; /* Initially hidden */
+    gap: 5px;
+    margin: 15px;
+   grid-template-areas:
+    "mp mp mp"
+    ". pi ."
+    "pnm pnm pnm"
+    "psm psm d"
+    "ds ds d"
+    "ds ds r"
+    "cm cm cm";
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.modal-up{
+    display: flex;  
+    justify-content: space-between;
+    align-items: center;
+    grid-area: mp;
+}
+
+.close-modal{
+    background-color: rgba(255, 0, 0, 0.3);
+    border: none;
+    border-radius: 10px;
+    color:red;
+    margin: 0;
+    padding: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.product-image-modal{
+    grid-area: pi;
+    width: 250px;
+    height: 250px;    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-image-modal img{
+    width: 100%;
+    height: 100%;    
+}
+
+.product-name-modal{
+    grid-area: pnm;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.price-section-modal{
+    grid-area: psm;
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.price-section-modal h4{
+    font-size: 1.5rem;
+}
+
+.price{
+    height: 1.8rem;
+    font-size: 1.2rem;
+    color: green;
+    background-color: rgba(51, 255, 0, 0.3);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.discounted-price{
+    height: 1.6rem;
+    background-color: rgba(255, 0, 0, 0.3);
+    font-size: 1rem;
+    padding: 5px;
+    color: red;
+    border-radius: 5px;
+    text-decoration: line-through;
+}
+
+.Description-section-modal{
+    grid-area: ds;
+}
+
+.Description-section-modal h4{
+    font-size: 1.4rem;
+    color: #333;
+}
+
+.Description-section-modal p{
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.percentage-discount-modal{
+    grid-area: d;
+}
+
+.percentage-discount-modal h4{
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.percentage-discount-modal div{
+    font-size: 3.5rem;
+    height: 4.5rem;
+    padding: 5px;
+    color: goldenrod;
+    background-color: rgba(238, 255, 3, 0.7);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rating-stars-modal{
+    grid-area: r;
+}
+
+.rating-stars-modal h4{
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.rating-stars-modal div{
+    font-size: 3.5rem;
+    height: 4.5rem;
+    padding: 5px;
+    color: green;
+    background-color: rgba(3, 255, 16, 0.7);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-modal{
+    grid-area: cm;
+    font-size: 1.5rem;
+    color: #555;
+}
+
