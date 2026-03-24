@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import './index.css'
 import { SearchBar} from './components/SearchBar'
 import { CategoryFilter } from './components/CategoryFilter'
@@ -25,8 +25,11 @@ function App() {
   const [isOpen, setIsOpen]= useState(false);
   const [busqueda, setBusqueda] = useState("");
   const [category, setCategory] = useState("");
+  const [categories, setCategories] = useState([]);
   const [discount, setDiscount] = useState(false);
   const [selected, setSelected] = useState("selected")
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
 
 
   const [detailsProducts,setDetailsProducts]= useState({
@@ -42,16 +45,32 @@ function App() {
   
   const handleFetch=()=>{
     fetch("https://dummyjson.com/products?limit=194")
-        .then((res)=> res.json())
-        .then((data)=> setProducts(data.products));
+        .then(res =>{
+          if (!res.ok){
+            throw new Error("No products are currently avaible");
+          }
+          return res.json();
+        })
+        .then((data)=> setProducts(data.products))
+        .catch((err) =>{
+          setError(err.message);
+          setCargando(false);
+        });
    };
 
+   const handleFetchCategories=()=>{
+    fetch("https://dummyjson.com/products/categories")
+        .then((res)=> res.json())
+        .then((data)=> setCategories(data))
+        .catch(()=> setCategories([]));
+   };
+   
 
    const filterProducts = products
    .filter(product =>
       product.title.toLowerCase().includes(busqueda.toLowerCase()) &&
       product.category.toLowerCase().includes(category.toLowerCase()) &&
-      (discount?product.discountPercentage>1:product.discountPercentage)
+      (discount?product.discountPercentage>5:product.discountPercentage)
    )
    .sort((a,b)=>{
     const price_show=(product)=> (product.price)-(product.price*(product.discountPercentage/100));
@@ -85,19 +104,21 @@ function App() {
     )
    }
 
-    const orderBy=(sc)=>{
-      
-    }
-
    const closeModal= () =>{
     setIsOpen(false);
    }
 
   useEffect(() => {
-    handleFetch();
-  }, []);
-
-  const uniqueCategories = [...new Set(products.map(p => p.category))];
+   
+       const timer = setTimeout(() => {
+         
+         setCargando(false);
+         handleFetch();
+         handleFetchCategories();
+       }, 900);
+   
+       return () => clearTimeout(timer);
+     }, []);
 
   const buton = document.getElementById('button');
 
@@ -105,7 +126,7 @@ function App() {
     <>
       <h1>My E-commerce Store</h1>
       <SearchBar busqueda={busqueda} setBusqueda={setBusqueda}/>
-      <CategoryFilter categories={uniqueCategories} cat={category} setCategory={setCategory}/>
+      <CategoryFilter categories={categories} cat={category} setCategory={setCategory} time={cargando}/>
       <div className='check'>
             <label htmlFor="discounts">Show discounts products only</label>
             <input type="checkbox" id="discounts" checked={discount} onChange={(e) => setDiscount(e.target.checked)}/>
@@ -120,7 +141,10 @@ function App() {
             </select>
         </div>
       <section className='products-area'>
-        {filterProducts.map((product)=>(
+        { (cargando) && (<p className='none'>Loading products...</p>)}
+        { (!cargando) && (
+        filterProducts.length>0?(
+        (filterProducts.map((product)=>(
           <ProductCard
           key={product.id}
           onClick={() => openModal(
@@ -134,12 +158,15 @@ function App() {
           )}
           img = {product.thumbnail}
           name = {product.title}
-          priced = {product.discountPercentage<1?(product.price):((product.price-product.price*(product.discountPercentage/100)).toFixed(2))}
-          priceo = {product.discountPercentage<1?null:product.price}
-          disco = {product.discountPercentage<1?null:product.discountPercentage}
+          priced = {product.discountPercentage<5?(product.price):((product.price-product.price*(product.discountPercentage/100)).toFixed(2))}
+          priceo = {product.discountPercentage<5?null:product.price}
+          disco = {product.discountPercentage<5?null:product.discountPercentage}
           rt = {product.rating}/>
-          ))
-        }
+          )))):(
+           error && ( <h2 className='none'>{error}</h2>)
+          )
+        )
+      }
       </section>
       <div className='modal-product' style={{display:(isOpen?'grid':'none')}}>
           <div className='modal-up'>
