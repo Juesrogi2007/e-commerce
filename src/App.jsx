@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import './index.css'
-import { SearchBar } from './components/SearchBar'
+import { SearchBar} from './components/SearchBar'
 import { CategoryFilter } from './components/CategoryFilter'
 import { ProductCard } from './components/ProductCard'
 
@@ -24,6 +24,14 @@ const getTextRatingColor = (rt) => {
 function App() {
   const [products, setProducts]= useState([]);
   const [isOpen, setIsOpen]= useState(false);
+  const [busqueda, setBusqueda] = useState("");
+
+
+  const filterProducts = products.filter(product =>
+      product.title.toLowerCase().includes(busqueda.toLowerCase())
+  );
+  
+  
   const [detailsProducts,setDetailsProducts]= useState({
     img: '',
     name: '',
@@ -68,10 +76,10 @@ function App() {
   return (
     <>
       <h1>My E-commerce Store</h1>
-      <SearchBar />
+      <SearchBar busqueda={busqueda} setBusqueda={setBusqueda}/>
       <CategoryFilter />
       <section className='products-area'>
-        {products.map((product)=>(
+        {filterProducts.map((product)=>(
           <ProductCard
           key={product.id}
           onClick={() => openModal(

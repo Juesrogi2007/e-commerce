@@ -1,10 +1,13 @@
-import React from 'react'
-
-export const SearchBar = () => {
+export const SearchBar = ({ busqueda, setBusqueda }) => {
   return (
     <section className='search-bar'>
-        <input type="text" placeholder='Search products...' />
-        <button>🔍</button>
+      <input 
+        type="text" 
+        placeholder='Search products...' 
+        value={busqueda} 
+        onChange={(e) => setBusqueda(e.target.value)} 
+      />
+      <button>🔍</button>
     </section>
   )
 }
