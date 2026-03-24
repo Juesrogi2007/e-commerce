@@ -26,6 +26,8 @@ function App() {
   const [busqueda, setBusqueda] = useState("");
   const [category, setCategory] = useState("");
   const [discount, setDiscount] = useState(false);
+  const [selected, setSelected] = useState("selected")
+
 
   const [detailsProducts,setDetailsProducts]= useState({
     img: '',
@@ -45,11 +47,27 @@ function App() {
    };
 
 
-   const filterProducts = products.filter(product =>
+   const filterProducts = products
+   .filter(product =>
       product.title.toLowerCase().includes(busqueda.toLowerCase()) &&
       product.category.toLowerCase().includes(category.toLowerCase()) &&
       (discount?product.discountPercentage>1:product.discountPercentage)
    )
+   .sort((a,b)=>{
+    const price_show=(product)=> (product.price)-(product.price*(product.discountPercentage/100));
+    if(selected==="price-low" ) {
+        return price_show(a) - price_show(b)
+     }
+      
+      if(selected==="price-high") {
+        return price_show(b)-price_show(a)
+      }
+      
+      if(selected==="rating") {
+       return a.rating-b.rating
+      }
+    }
+  )
   
    const  openModal= (img,name,op,d,ds,rt,ct) =>{
     setIsOpen(true);
@@ -66,6 +84,10 @@ function App() {
       } 
     )
    }
+
+    const orderBy=(sc)=>{
+      
+    }
 
    const closeModal= () =>{
     setIsOpen(false);
@@ -90,7 +112,7 @@ function App() {
       </div>
         <div className='order-by'>
             <label htmlFor="order">Order by:</label>
-            <select id="order">
+            <select id="order" value={selected} onChange={(e)=>setSelected(e.target.value)} >
                 <option value="selected">-- Select --</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
