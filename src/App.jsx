@@ -25,6 +25,7 @@ function App() {
   const [isOpen, setIsOpen]= useState(false);
   const [busqueda, setBusqueda] = useState("");
   const [category, setCategory] = useState("");
+  const [discount, setDiscount] = useState(false);
 
   const [detailsProducts,setDetailsProducts]= useState({
     img: '',
@@ -38,15 +39,17 @@ function App() {
   })
   
   const handleFetch=()=>{
-    fetch("https://dummyjson.com/products")
+    fetch("https://dummyjson.com/products?limit=194")
         .then((res)=> res.json())
         .then((data)=> setProducts(data.products));
    };
 
+
    const filterProducts = products.filter(product =>
       product.title.toLowerCase().includes(busqueda.toLowerCase()) &&
-      product.category.toLowerCase().includes(category.toLowerCase())
-  );
+      product.category.toLowerCase().includes(category.toLowerCase()) &&
+      (discount?product.discountPercentage>1:product.discountPercentage)
+   )
   
    const  openModal= (img,name,op,d,ds,rt,ct) =>{
     setIsOpen(true);
@@ -81,6 +84,19 @@ function App() {
       <h1>My E-commerce Store</h1>
       <SearchBar busqueda={busqueda} setBusqueda={setBusqueda}/>
       <CategoryFilter categories={uniqueCategories} cat={category} setCategory={setCategory}/>
+      <div className='check'>
+            <label htmlFor="discounts">Show discounts products only</label>
+            <input type="checkbox" id="discounts" checked={discount} onChange={(e) => setDiscount(e.target.checked)}/>
+      </div>
+        <div className='order-by'>
+            <label htmlFor="order">Order by:</label>
+            <select id="order">
+                <option value="selected">-- Select --</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Customer Rating</option>
+            </select>
+        </div>
       <section className='products-area'>
         {filterProducts.map((product)=>(
           <ProductCard
@@ -94,7 +110,7 @@ function App() {
             product.rating,
             product.category
           )}
-          img = {product.images[0]}
+          img = {product.thumbnail}
           name = {product.title}
           priced = {product.discountPercentage<1?(product.price):((product.price-product.price*(product.discountPercentage/100)).toFixed(2))}
           priceo = {product.discountPercentage<1?null:product.price}
