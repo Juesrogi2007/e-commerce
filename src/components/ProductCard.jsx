@@ -8,9 +8,9 @@ const getRatingColor = (rt) => {
   return 'green';
 };
 
-export const ProductCard = ({img,name,priceo,priced, rt, disco}) => {
+export const ProductCard = ({img,name,priceo,priced, rt, disco, onClick}) => {
   return (
-    <div className='product-card'>
+    <div className='product-card' onClick={onClick}>
         <figure className='product-img'>
             <img src={img} alt="Product Image" />
         </figure>

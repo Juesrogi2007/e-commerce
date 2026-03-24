@@ -4,14 +4,62 @@ import { SearchBar } from './components/SearchBar'
 import { CategoryFilter } from './components/CategoryFilter'
 import { ProductCard } from './components/ProductCard'
 
+const getRatingColor = (rt) => {
+  if (rt < 2) return 'rgba(255, 0, 0, 0.3)';
+  if (rt < 3) return 'rgba(255, 72, 0, 0.3)';
+  if (rt < 4) return 'rgba(247, 255, 0, 0.3)';
+  if (rt < 4.5) return 'rgba(183, 255, 0, 0.3)';
+  return 'rgba(4, 247, 0, 0.3)';
+};
+
+const getTextRatingColor = (rt) => {
+  if (rt < 2) return 'red';
+  if (rt < 3) return 'orange';
+  if (rt < 4) return 'yellow';
+  if (rt < 4.5) return 'yellowgreen';
+  return 'green';
+};
+
+
 function App() {
   const [products, setProducts]= useState([]);
+  const [isOpen, setIsOpen]= useState(false);
+  const [detailsProducts,setDetailsProducts]= useState({
+    img: '',
+    name: '',
+    original_price: '',
+    discount_price: '',
+    discount: '',
+    description: '',
+    rating:'',
+    category: ''
+  })
   
   const handleFetch=()=>{
     fetch("https://dummyjson.com/products")
         .then((res)=> res.json())
         .then((data)=> setProducts(data.products));
    };
+
+   const  openModal= (img,name,op,d,ds,rt,ct) =>{
+    setIsOpen(true);
+    setDetailsProducts(
+      {
+        img: img,
+        name: name,
+        original_price: op.toFixed(2),
+        discount_price: (op-op*(d/100)).toFixed(2),
+        discount: d,
+        description: ds,
+        rating: rt,
+        category: ct
+      } 
+    )
+   }
+
+   const closeModal= () =>{
+    setIsOpen(false);
+   }
 
   useEffect(() => {
     handleFetch();
@@ -25,6 +73,16 @@ function App() {
       <section className='products-area'>
         {products.map((product)=>(
           <ProductCard
+          key={product.id}
+          onClick={() => openModal(
+            product.images[0],
+            product.title,
+            product.price,
+            product.discountPercentage,
+            product.description,
+            product.rating,
+            product.category
+          )}
           img = {product.images[0]}
           name = {product.title}
           priced = {product.discountPercentage<1?(product.price):((product.price-product.price*(product.discountPercentage/100)).toFixed(2))}
@@ -34,37 +92,45 @@ function App() {
           ))
         }
       </section>
-      <div className='modal-product'>
+      <div className='modal-product' style={{display:(isOpen?'grid':'none')}}>
           <div className='modal-up'>
-            <button className='close-modal'>Close</button>
+            <button className='close-modal' onClick={closeModal}>Close</button>
             <h2>Product Details</h2>
           </div>
           <figure className='product-image-modal'>
-              <img src="https://via.placeholder.com/300" alt="Product Image" />
+              <img src={detailsProducts.img} alt="Product Image" />
           </figure>
-          <p className='product-name-modal'>Example Product</p>
+          <p className='product-name-modal'>{detailsProducts.name}</p>
           <div className='price-section-modal'>
               <h4>Price:</h4>
-              <div className='price'><p>$19.99</p></div><div className='discounted-price'><p>$14.99</p></div>
+              <div className='price'><p>{detailsProducts.discount<1?detailsProducts.original_price:detailsProducts.discount_price}</p></div>{detailsProducts.discount>=1 &&(<div className='discounted-price'><p>{detailsProducts.original_price}</p></div>)}
           </div>
           <div className='Description-section-modal'>
               <h4>Description</h4>
-              <p>This is a great product that you will love!</p>
+              <p>{detailsProducts.description}</p>
           </div>
+          {detailsProducts.discount>=1&&(
           <div className='percentage-discount-modal'>
               <h4>Discount</h4>
               <div>
-              <p>25%</p>
+              <p>-{detailsProducts.discount}%</p>
               </div>
           </div>
+          )}
           <div className='rating-stars-modal'>
               <h4>Rating</h4>
-              <div>
-              <p>4.5</p>
+              <div style={{backgroundColor:getRatingColor(detailsProducts.rating)}}>
+              <p style={{color:getTextRatingColor(detailsProducts.rating)}}>{detailsProducts.rating}</p>
               </div>
           </div>
-          <p className='category-modal'>Category: Electronics</p>
+          <p className='category-modal'>Category: {detailsProducts.category}</p>
       </div>
+      <div 
+        className='dark-background' 
+        style={{display:(isOpen ? 'flex' : 'none')}} 
+        onClick={closeModal}
+      ></div>
+
     </>
   )
 }
