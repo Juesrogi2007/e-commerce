@@ -1,18 +1,78 @@
-# React + Vite
+# 🚀 Proyecto Mini E-COMMERCE useState+useEffect+props
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este es un pequeño proyecto que simula un mini E-COMMERCE con ayuda de propiedades como useState, useEffect y las props 
 
-Currently, two official plugins are available:
+---
+## 📦 Requisitos previos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Antes de comenzar, asegúrate de tener instalado:
 
-## React Compiler
+- Node.js (versión recomendada: >= 16)
+- npm
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Puedes verificar las versiones con:
 
-Note: This will impact Vite dev & build performances.
+```bash
+node -v
+npm -v
+```
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ⚙️ Instalación
+
+Sigue estos pasos para ejecutar el proyecto en tu entorno local:
+
+1. Clona el repositorio:
+
+```bash
+git clone https://github.com/tu-usuario/tu-repositorio.git
+```
+
+2. Entra en la carpeta del proyecto:
+
+```bash
+cd tu-repositorio
+```
+
+3. Instala las dependencias:
+
+Con npm:
+```bash
+npm install
+```
+
+---
+
+## ▶️ Ejecución en desarrollo
+
+Para iniciar el servidor de desarrollo:
+
+Con npm:
+```bash
+npm run dev
+```
+
+Luego abre tu navegador en:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 📁 Estructura del proyecto
+
+La estructura del proyecto es la siguiente:
+```
+src/
+ ├── components/
+ |   ├── CategoryFilter.jsx
+ |   ├── ProductCard.jsx
+ |   └── SearchBar.jsx    
+ ├── App.jsx
+ ├── main.jsx
+ └── index.css
+```
+
+---
