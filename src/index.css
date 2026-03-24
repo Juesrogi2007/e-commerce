@@ -49,6 +49,7 @@ h1{
 }
 
 .category-filter ul{
+    width: 40vw;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -61,7 +62,7 @@ h1{
 
 .category-filter ul li button{
     width: 150px;
-    height: 45px;
+    height: 60px;
     font-size: 1.5rem;
     border-radius: 10px;
 }

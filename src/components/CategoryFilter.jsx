@@ -1,15 +1,14 @@
 import React from 'react'
 
-export const CategoryFilter = () => {
+export const CategoryFilter = ({categories, cat, setCategory}) => {
   return (
     <>
         <section className='category-filter'>
             <ul>
-                <li><button>All</button></li>
-                <li><button>Beauty</button></li>
-                <li><button>Fragrances</button></li>
-                <li><button>Furniture</button></li>
-                <li><button>Groceries</button></li>
+                <li><button onClick={()=>setCategory("")}>All</button></li>
+                {categories.map((category)=>(
+                    <li><button onClick={()=>setCategory(category)} id="button">{category}</button></li>
+                ))}
             </ul>
         </section>
         <checkbox>

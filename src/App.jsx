@@ -20,18 +20,12 @@ const getTextRatingColor = (rt) => {
   return 'green';
 };
 
-
 function App() {
   const [products, setProducts]= useState([]);
   const [isOpen, setIsOpen]= useState(false);
   const [busqueda, setBusqueda] = useState("");
+  const [category, setCategory] = useState("");
 
-
-  const filterProducts = products.filter(product =>
-      product.title.toLowerCase().includes(busqueda.toLowerCase())
-  );
-  
-  
   const [detailsProducts,setDetailsProducts]= useState({
     img: '',
     name: '',
@@ -49,6 +43,11 @@ function App() {
         .then((data)=> setProducts(data.products));
    };
 
+   const filterProducts = products.filter(product =>
+      product.title.toLowerCase().includes(busqueda.toLowerCase()) &&
+      product.category.toLowerCase().includes(category.toLowerCase())
+  );
+  
    const  openModal= (img,name,op,d,ds,rt,ct) =>{
     setIsOpen(true);
     setDetailsProducts(
@@ -73,11 +72,15 @@ function App() {
     handleFetch();
   }, []);
 
+  const uniqueCategories = [...new Set(products.map(p => p.category))];
+
+  const buton = document.getElementById('button');
+
   return (
     <>
       <h1>My E-commerce Store</h1>
       <SearchBar busqueda={busqueda} setBusqueda={setBusqueda}/>
-      <CategoryFilter />
+      <CategoryFilter categories={uniqueCategories} cat={category} setCategory={setCategory}/>
       <section className='products-area'>
         {filterProducts.map((product)=>(
           <ProductCard
