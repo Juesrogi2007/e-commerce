@@ -185,7 +185,7 @@ function App() {
               <h4>Description</h4>
               <p>{detailsProducts.description}</p>
           </div>
-          {detailsProducts.discount>=1&&(
+          {detailsProducts.discount>=5&&(
           <div className='percentage-discount-modal'>
               <h4>Discount</h4>
               <div>
